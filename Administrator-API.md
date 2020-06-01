@@ -25,8 +25,8 @@ confirm_password|string|否|confirm password
 ```
 
 ### 1.4、Response
-字段名|类型|可选|说明
------|---|----|---
+字段名|类型|说明
+-----|---|---
 admin_id|string|帐户id
 
 ### 1.5、Response example
@@ -66,8 +66,8 @@ password|string|否|password
 ```
 
 ### 2.4、Response
-字段名|类型|可选|说明
------|---|----|---
+字段名|类型|说明
+-----|---|---
 access_token|string|帐户id
 expires_in|int|access_token过期时间，单位秒
 refresh_expires_in|int|可刷新access_token的过期时间，单位秒
