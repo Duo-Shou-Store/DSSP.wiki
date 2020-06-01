@@ -27,7 +27,7 @@ confirm_password|string|No|confirm password
 ### 1.4、Response
 Field|Type|Description
 -----|---|---
-admin_id|string|帐户id
+admin_id|string|administrator id
 
 ### 1.5、Response example
 ``` JSON
@@ -68,9 +68,9 @@ password|string|No|password
 ### 2.4、Response
 Field|Type|Description
 -----|---|---
-access_token|string|帐户id
-expires_in|int|access_token过期时间，单位秒
-refresh_expires_in|int|可刷新access_token的过期时间，单位秒
+access_token|string|
+expires_in|int|access_token expiration time，unit second
+refresh_expires_in|int|refresh access_token expiration time, unit second
 
 ### 1.5、Response example
 ``` JSON
