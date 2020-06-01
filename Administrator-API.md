@@ -2,7 +2,9 @@
 
 ### 1.1、Request Type and Url
 
-`POST /api/v1/user/admin/auth/register`
+```
+POST /api/v1/user/admin/auth/register
+```
 
 ### 1.2、Request Params
 
@@ -43,7 +45,9 @@ admin_id|string|帐户id
 
 ### 2.1、Request Type and Url
 
-`POST /api/v1/user/admin/auth/jwt/token `
+```
+POST /api/v1/user/admin/auth/jwt/token
+```
 
 ### 2.2、Request Params
 
