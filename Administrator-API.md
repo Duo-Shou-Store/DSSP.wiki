@@ -8,11 +8,11 @@ POST /api/v1/user/admin/auth/register
 
 ### 1.2、Request Params
 
-字段名|类型|可选|说明
+Field|Type|Option|Description
 -----|---|----|---
-account|string|否|account. email or mobile
-password|string|否|password. 6-20 length
-confirm_password|string|否|confirm password
+account|string|No|account. email or mobile
+password|string|No|password. 6-20 length
+confirm_password|string|No|confirm password
 
 ### 1.3、Request Example
 
@@ -25,7 +25,7 @@ confirm_password|string|否|confirm password
 ```
 
 ### 1.4、Response
-字段名|类型|说明
+Field|Type|Description
 -----|---|---
 admin_id|string|帐户id
 
@@ -51,10 +51,10 @@ POST /api/v1/user/admin/auth/jwt/token
 
 ### 2.2、Request Params
 
-字段名|类型|可选|说明
+Field|Type|Option|Description
 -----|---|----|---
-account|string|否|account. email or mobile
-password|string|否|password
+account|string|No|account. email or mobile
+password|string|No|password
 
 ### 2.3、Request Example
 
@@ -66,7 +66,7 @@ password|string|否|password
 ```
 
 ### 2.4、Response
-字段名|类型|说明
+Field|Type|Description
 -----|---|---
 access_token|string|帐户id
 expires_in|int|access_token过期时间，单位秒
