@@ -72,7 +72,56 @@ access_token|string|
 expires_in|int|access_token expiration time，unit second
 refresh_expires_in|int|refresh access_token expiration time, unit second
 
-### 1.5、Response example
+### 2.5、Response example
+``` JSON
+{
+    "code": 0,
+    "msg": "success",
+    "data": {
+        "access_token": "JWT Access Token",
+        "expires_in": 7200,
+        "refresh_expires_in": 2592000
+    }
+}
+```
+
+## 3、Query Administrator List
+
+
+### 3.1、Request Type and Url
+
+```
+GET /api/v1/user/admin/page
+```
+
+### 3.2、Request Params
+
+Field|Type|Option|Description
+-----|---|----|---
+search_key|string|Yes|
+status|int|Yes|Administrator status id, 1 normal, -1 forbidden
+page_index|Int|Yes|Default 1
+page_size|Int|Yes|Default 15
+
+### 3.3、Request Example
+
+``` json
+{
+  "search_key": "Aministrator name",
+  "status": 1,
+  "page_index": 1,
+  "page_size": 100
+}
+```
+
+### 3.4、Response
+Field|Type|Description
+-----|---|---
+access_token|string|
+expires_in|int|access_token expiration time，unit second
+refresh_expires_in|int|refresh access_token expiration time, unit second
+
+### 3.5、Response example
 ``` JSON
 {
     "code": 0,
