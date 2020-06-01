@@ -85,7 +85,7 @@ refresh_expires_in|int|refresh access_token expiration time, unit second
 }
 ```
 
-## 3、Query Administrator List
+## 3、Query Administrators
 
 
 ### 3.1、Request Type and Url
