@@ -353,3 +353,52 @@ or
 }
 ```
 
+
+
+## 8、Query Administrator Detail
+
+
+### 8.1、Request Type and Url
+
+```
+GET /api/v1/user/admin/info
+```
+
+### 8.2、Request Params
+
+| Field    | Type   | Option | Description      |
+| -------- | ------ | ------ | ---------------- |
+| admin_id | String | No     | Administrator id |
+
+### 8.3、Request Example
+
+``` json
+{
+  "admin_id": 1
+}
+```
+
+### 8.4、Response
+
+| Field      | Type   | Description      |
+| ---------- | ------ | ---------------- |
+| admin_id   | String | Administrator id |
+| account    | String | Login account    |
+| name       | String | Nickname         |
+| permission | List   | Permission tree  |
+
+### 8.5、Response example
+
+``` JSON
+{
+    "code": 0,
+    "msg": "success",
+  	"data": {
+      "admin_id": "Administrator id",
+      "account": "",
+      "name": "",
+      "permission": []
+    }
+}
+```
+
