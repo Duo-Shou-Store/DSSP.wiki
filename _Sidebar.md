@@ -7,6 +7,6 @@
 - [Create](https://github.com/Duo-Shou-Store/DSSP/wiki/Administrator-API#4create-new-administrator)
 - [Update Information](https://github.com/Duo-Shou-Store/DSSP/wiki/Administrator-API#5update-administrator-information)
 - [Delete](https://github.com/Duo-Shou-Store/DSSP/wiki/Administrator-API#6delete-administrator)
-- [Update Status](https://github.com/Duo-Shou-Store/DSSP/wiki/Administrator-API#7update-administrator-status)
+- [Change Status](https://github.com/Duo-Shou-Store/DSSP/wiki/Administrator-API#7update-administrator-status)
 - [Query Detail](https://github.com/Duo-Shou-Store/DSSP/wiki/Administrator-API#8query-administrator-detail)
 
