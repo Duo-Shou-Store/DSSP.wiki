@@ -89,16 +89,56 @@ refresh_expires_in|Int|refresh access_token expiration time, unit second
 
 
 
-## 3、Query Administrators
+## 3、Query Current Logged-in User Data
 
 
 ### 3.1、Request Type and Url
 
 ```
-GET /api/v1/user/admin/page
+GET /api/v1/user/admin/info
 ```
 
-### 3.2、Request Params
+### 3.2、Request Headers
+
+| Field        | Type   | Option | Description |
+| ------------ | ------ | ------ | ----------- |
+| access_token | String | No     |             |
+
+### 3.3、Response
+
+| Field              | Type   | Description                                       |
+| ------------------ | ------ | ------------------------------------------------- |
+| access_token       | String |                                                   |
+| expires_in         | Int    | access_token expiration time，unit second         |
+| refresh_expires_in | Int    | refresh access_token expiration time, unit second |
+
+### 3.5、Response example
+
+``` JSON
+{
+    "code": 0,
+    "msg": "success",
+    "data": {
+        "id": 2,
+        "admin_id": "TMoZaKnuSpiKbPLiUnVfHp",
+        "name": "fuwy@foxmail.com",
+        "account": "fuwy@foxmail.com"
+    }
+}
+```
+
+
+
+## 4、Query Administrators
+
+
+### 4.1、Request Type and Url
+
+```
+GET /api/v1/shop/admin/page
+```
+
+### 4.2、Request Params
 
 Field|Type|Option|Description
 -----|---|----|---
@@ -107,7 +147,7 @@ status|int|Yes|Administrator status id, 1 normal, -1 forbidden
 page_index|Int|Yes|Default 1
 page_size|Int|Yes|Default 15
 
-### 3.3、Request Example
+### 4.3、Request Example
 
 ``` json
 {
@@ -118,14 +158,14 @@ page_size|Int|Yes|Default 15
 }
 ```
 
-### 3.4、Response
+### 4.4、Response
 Field|Type|Description
 -----|---|---
 access_token|String|
 expires_in|Int|access_token expiration time，unit second
 refresh_expires_in|Int|refresh access_token expiration time, unit second
 
-### 3.5、Response example
+### 4.5、Response example
 ``` JSON
 {
     "code": 0,
@@ -140,16 +180,16 @@ refresh_expires_in|Int|refresh access_token expiration time, unit second
 
 
 
-## 4、Create New Administrator
+## 5、Create New Administrator
 
 
-### 4.1、Request Type and Url
+### 5.1、Request Type and Url
 
 ```
-POST /api/v1/user/admin/info
+POST /api/v1/shop/admin/info
 ```
 
-### 4.2、Request Params
+### 5.2、Request Params
 
 | Field            | Type   | Option | Description                        |
 | ---------------- | ------ | ------ | ---------------------------------- |
@@ -159,69 +199,10 @@ POST /api/v1/user/admin/info
 | name             | String | Yes    | If no name, use account by default |
 | permission       | List   | No     |                                    |
 
-### 4.3、Request Example
-
-``` json
-{
-  "account": "Aministrator name",
-  "password": "123456",
-  "config_password": "123456",
-  "name": "nickname",
-  "permission": [
-    {
-      "parent_id": "",
-      "permission_id": "",
-      "name": ""
-    }
-  ]
-}
-```
-
-### 4.4、Response
-
-| Field    | Type   | Description      |
-| -------- | ------ | ---------------- |
-| admin_id | String | Administrator id |
-
-### 4.5、Response example
-
-``` JSON
-{
-    "code": 0,
-    "msg": "success",
-    "data": {
-        "admin_id": "Administrator id"
-    }
-}
-```
-
-
-
-## 5、Update Administrator Information
-
-
-### 5.1、Request Type and Url
-
-```
-PUT /api/v1/user/admin/info
-```
-
-### 5.2、Request Params
-
-| Field            | Type   | Option | Description                           |
-| ---------------- | ------ | ------ | ------------------------------------- |
-| admin_id         | int    | No     | Administrator id                      |
-| account          | String | Yes    | Login account. if empty, not update.  |
-| password         | String | Yes    | Login password. if empty, not update. |
-| confirm_password | String | Yes    | Confirm password.                     |
-| name             | String | Yes    | If empty, not updated.                |
-|                  |        |        |                                       |
-
 ### 5.3、Request Example
 
 ``` json
 {
-  "admin_id": 1,
   "account": "Aministrator name",
   "password": "123456",
   "config_password": "123456",
@@ -256,22 +237,81 @@ PUT /api/v1/user/admin/info
 
 
 
-## 6、Delete Administrator
+## 6、Update Administrator Information
 
 
 ### 6.1、Request Type and Url
 
 ```
-DELETE /api/v1/user/admin/info
+PUT /api/v1/shop/admin/info
 ```
 
 ### 6.2、Request Params
+
+| Field            | Type   | Option | Description                           |
+| ---------------- | ------ | ------ | ------------------------------------- |
+| admin_id         | int    | No     | Administrator id                      |
+| account          | String | Yes    | Login account. if empty, not update.  |
+| password         | String | Yes    | Login password. if empty, not update. |
+| confirm_password | String | Yes    | Confirm password.                     |
+| name             | String | Yes    | If empty, not updated.                |
+|                  |        |        |                                       |
+
+### 6.3、Request Example
+
+``` json
+{
+  "admin_id": 1,
+  "account": "Aministrator name",
+  "password": "123456",
+  "config_password": "123456",
+  "name": "nickname",
+  "permission": [
+    {
+      "parent_id": "",
+      "permission_id": "",
+      "name": ""
+    }
+  ]
+}
+```
+
+### 6.4、Response
+
+| Field    | Type   | Description      |
+| -------- | ------ | ---------------- |
+| admin_id | String | Administrator id |
+
+### 6.5、Response example
+
+``` JSON
+{
+    "code": 0,
+    "msg": "success",
+    "data": {
+        "admin_id": "Administrator id"
+    }
+}
+```
+
+
+
+## 7、Delete Administrator
+
+
+### 7.1、Request Type and Url
+
+```
+DELETE /api/v1/shop/admin/info
+```
+
+### 7.2、Request Params
 
 | Field    | Type        | Option | Description      |
 | -------- | ----------- | ------ | ---------------- |
 | admin_id | String/List | No     | Administrator id |
 
-### 6.3、Request Example
+### 7.3、Request Example
 
 ``` json
 {
@@ -284,57 +324,6 @@ or
 ```json
 {
   "admin_id": [1, 2, 3]
-}
-```
-
-### 6.4、Response
-
-| Field | Type | Description |
-| ----- | ---- | ----------- |
-|       |      |             |
-
-### 6.5、Response example
-
-``` JSON
-{
-    "code": 0,
-    "msg": "success"
-}
-```
-
-
-
-## 7、Update Administrator Status
-
-
-### 7.1、Request Type and Url
-
-```
-PUT /api/v1/user/admin/status
-```
-
-### 7.2、Request Params
-
-| Field    | Type        | Option | Description                  |
-| -------- | ----------- | ------ | ---------------------------- |
-| admin_id | String/List | No     | Administrator id             |
-| status   | int         | No     | Value 1 normal, -1 forbidden |
-
-### 7.3、Request Example
-
-``` json
-{
-  "admin_id": 1,
-  "status": 1
-}
-```
-
-or
-
-```json
-{
-  "admin_id": [1, 2, 3],
-  "status": 1
 }
 ```
 
@@ -355,22 +344,73 @@ or
 
 
 
-## 8、Query Administrator Detail
+## 8、Update Administrator Status
 
 
 ### 8.1、Request Type and Url
 
 ```
-GET /api/v1/user/admin/info
+PUT /api/v1/shop/admin/status
 ```
 
 ### 8.2、Request Params
+
+| Field    | Type        | Option | Description                  |
+| -------- | ----------- | ------ | ---------------------------- |
+| admin_id | String/List | No     | Administrator id             |
+| status   | int         | No     | Value 1 normal, -1 forbidden |
+
+### 8.3、Request Example
+
+``` json
+{
+  "admin_id": 1,
+  "status": 1
+}
+```
+
+or
+
+```json
+{
+  "admin_id": [1, 2, 3],
+  "status": 1
+}
+```
+
+### 8.4、Response
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+|       |      |             |
+
+### 8.5、Response example
+
+``` JSON
+{
+    "code": 0,
+    "msg": "success"
+}
+```
+
+
+
+## 9、Query Administrator Detail
+
+
+### 9.1、Request Type and Url
+
+```
+GET /api/v1/shop/admin/info
+```
+
+### 9.2、Request Params
 
 | Field    | Type   | Option | Description      |
 | -------- | ------ | ------ | ---------------- |
 | admin_id | String | No     | Administrator id |
 
-### 8.3、Request Example
+### 9.3、Request Example
 
 ``` json
 {
@@ -378,7 +418,7 @@ GET /api/v1/user/admin/info
 }
 ```
 
-### 8.4、Response
+### 9.4、Response
 
 | Field      | Type   | Description      |
 | ---------- | ------ | ---------------- |
@@ -387,7 +427,7 @@ GET /api/v1/user/admin/info
 | name       | String | Nickname         |
 | permission | List   | Permission tree  |
 
-### 8.5、Response example
+### 9.5、Response example
 
 ``` JSON
 {
